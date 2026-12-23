@@ -9,7 +9,9 @@ A GitHub Action that reviews pull requests with an LLM and posts what it finds a
 
 ## Quick start
 
-1. Add your provider's key as a repository secret (**Settings → Secrets and variables → Actions**), e.g. `ANTHROPIC_API_KEY`.
+1. Add your provider's key as a repository secret (**Settings → Secrets and variables → Actions**):
+   - `ANTHROPIC_API_KEY` for Anthropic, or
+   - `OPENROUTER_API_KEY` for OpenRouter.
 2. Add `.github/workflows/pr-review.yml`:
 
 ```yaml
@@ -37,9 +39,19 @@ jobs:
           api_key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
+For OpenRouter, use this `with:` block instead:
+
+```yaml
+        with:
+          provider: openai   # OpenRouter is OpenAI-compatible
+          base_url: https://openrouter.ai/api/v1
+          api_key: ${{ secrets.OPENROUTER_API_KEY }}
+          model: <openrouter model id>
+```
+
 Keep the `concurrency` block: two runs on the same PR at once can both post the same findings.
 
-That's it. The next PR gets a review from `claude-opus-5-5` at `medium` effort.
+That's it. The next PR gets a review at `medium` effort, from `claude-opus-5-5` on Anthropic or the `model` you set on OpenRouter. For other providers, see [Provider examples](#provider-examples).
 
 > Pin to a commit SHA instead of `@main` if you want updates to this action to arrive only when you choose.
 
