@@ -153,6 +153,10 @@ For a complete OpenRouter workflow, see [`examples/pr-review-openrouter.yml`](ex
 
 ## Inputs
 
+Only `api_key` is required. Everything else is optional and goes under `with:` in the same way.
+
+> `action.yml` lists only `api_key` and `github_token`, to keep the snippet in GitHub's workflow editor short. If you set any other input, it takes effect, but the run shows an "Unexpected input(s)" warning. You can ignore it, unless the name it lists is a typo.
+
 | Input | Default | Description |
 |---|---|---|
 | `provider` | `anthropic` | `anthropic`, `openai` (any OpenAI-compatible API) or `gemini`. |

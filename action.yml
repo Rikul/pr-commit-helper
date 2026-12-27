@@ -5,98 +5,19 @@ branding:
   icon: 'message-square'
   color: 'purple'
 
+# GitHub's workflow editor turns every input listed here into a line of the snippet
+# people paste, so only the essentials are listed. The optional settings (provider,
+# model, effort, ...) still work under `with:`; their defaults are in src/config.ts
+# and they are documented in the README.
 inputs:
-  provider:
-    description: 'LLM provider: anthropic | openai | gemini. Use "openai" for any OpenAI-compatible endpoint (Azure, OpenRouter, Ollama, vLLM, ...).'
-    required: false
-    default: 'anthropic'
   api_key:
-    description: 'API key for the provider. Store it as a repository secret and pass it in, for example from secrets.ANTHROPIC_API_KEY.'
+    description: 'Your Anthropic API key. Add it as a repository secret named ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions), then set this to secrets.ANTHROPIC_API_KEY inside a dollar sign and double curly braces. For OpenAI, OpenRouter or Gemini, see the README.'
     required: true
-  model:
-    description: 'Model ID. Defaults to claude-opus-5-5 for anthropic; required for openai and gemini.'
-    required: false
-    default: ''
-  base_url:
-    description: 'Custom API base URL (e.g. https://openrouter.ai/api/v1 or http://localhost:11434/v1). Optional.'
-    required: false
-    default: ''
-  effort:
-    description: 'Reasoning effort: low | medium | high | xhigh | max. Mapped to each provider''s reasoning/thinking control.'
-    required: false
-    default: 'medium'
-  max_tokens:
-    description: 'Max output tokens per LLM call.'
-    required: false
-    default: '32000'
-  temperature:
-    description: 'Sampling temperature. Leave empty to use the provider default (recent Claude models reject this).'
-    required: false
-    default: ''
-  anthropic_fallback:
-    description: 'anthropic only: "default" lets the Claude API re-run a declined request on a fallback model; "none" disables it. Ignored when base_url is set.'
-    required: false
-    default: 'default'
+  # Has to be listed: only an input default can read the workflow's token.
   github_token:
-    description: 'Token used to read the PR and post the review. Needs pull-requests: write.'
+    description: 'Leave this out. The workflow token is used automatically; the job needs pull-requests: write.'
     required: false
     default: '${{ github.token }}'
-  pr_number:
-    description: 'PR number to review, for events such as workflow_dispatch. Ignored for issue_comment events, which always review the commented PR after checking the commenter.'
-    required: false
-    default: ''
-  include:
-    description: 'Glob patterns (comma or newline separated) of files to review. Empty = all files.'
-    required: false
-    default: ''
-  exclude:
-    description: 'Extra glob patterns to skip, added to the built-in list (lockfiles, dist/, minified files, ...).'
-    required: false
-    default: ''
-  max_files:
-    description: 'Maximum number of files to review. Extra files are listed as skipped.'
-    required: false
-    default: '50'
-  max_diff_tokens:
-    description: 'Approximate token budget of diff per LLM call. Bigger diffs are split across several calls.'
-    required: false
-    default: '100000'
-  min_severity:
-    description: 'Lowest severity to post: low | medium | high | critical.'
-    required: false
-    default: 'low'
-  review_event:
-    description: 'COMMENT always posts a neutral review. REQUEST_CHANGES requests changes when a finding is high or critical.'
-    required: false
-    default: 'COMMENT'
-  fail_on_severity:
-    description: 'Fail the job when a finding is at or above this severity: none | low | medium | high | critical.'
-    required: false
-    default: 'none'
-  custom_instructions:
-    description: 'Extra review guidance appended to the prompt (project conventions, areas to focus on, ...).'
-    required: false
-    default: ''
-  language:
-    description: 'Language for review comments.'
-    required: false
-    default: 'English'
-  skip_draft:
-    description: 'Skip draft PRs.'
-    required: false
-    default: 'true'
-  dry_run:
-    description: 'Print the review to the log instead of posting it.'
-    required: false
-    default: 'false'
-  review_command:
-    description: 'PR comment that requests a review when the workflow also runs on issue_comment. The comment''s first line must start with it.'
-    required: false
-    default: '/review'
-  allowed_commenters:
-    description: 'Comma-separated author_association values allowed to use review_command, e.g. OWNER, MEMBER, COLLABORATOR.'
-    required: false
-    default: 'OWNER,MEMBER'
 
 outputs:
   findings_count:
