@@ -17,4 +17,11 @@ describe('action.yml', () => {
   it('never references secrets', () => {
     expect(lines.filter((l) => /\$\{\{\s*secrets\./.test(l))).toEqual([]);
   });
+
+  // GitHub's workflow editor puts every declared input in the snippet people paste.
+  it('declares only the inputs a new user needs', () => {
+    const inputs = lines.slice(lines.indexOf('inputs:') + 1, lines.indexOf('outputs:'));
+    const names = inputs.flatMap((l) => /^ {2}(\w+):/.exec(l)?.[1] ?? []);
+    expect(names).toEqual(['api_key', 'github_token']);
+  });
 });
